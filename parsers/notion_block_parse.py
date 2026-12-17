@@ -8,12 +8,17 @@ Responsibilities:
         - Convert Notion block data into a more usable format.
 """
 
-import json
-
 
 def parse_block(block: dict) -> dict:
      """
-        Parse a Notion block object and return a normalized representation.
+        Purpose:
+            Normalize  raw Notion block data into a structured format.
+        
+        Responsibilities:
+            - Extract common block properties such as ID, type, and children status.
+            - Extract rich text content and URLs from the block if available.
+            - Handle type-specific block properties and content extraction.
+
     
         Args:
             block (dict): The raw Notion block object.
@@ -35,16 +40,34 @@ def parse_block(block: dict) -> dict:
           "type": block_type,
           "has_children": block.get("has_children", False),
           "content": None,
-          "urls": []
+          "urls": [],
+          "metadata": {}
      }
 
-     # extract content and URLs based on block type
+     # Handle common rich text content
      if "rich_text" in block_content:
           parsed_text = parse_rich_text(block_content["rich_text"])
           parsed_block["content"] = parsed_text.get("content")
           parsed_block["urls"] = parsed_text.get("urls")
 
+     # Handle Child Page block type
+     if block_type == "child_page":
+          parsed_block["content"] = block_content.get("title")
+          parsed_block["metadata"]["child_page_id"] = block.get("id")
 
+     # Handle mathematical equation block type
+     elif block_type == "equation":
+            parsed_block["content"] = block_content.get("expression")
+
+     # Handle Code block type
+     elif block_type == "code":
+            parsed_block["metadata"]["language"] = block_content.get("language")
+    
+     # handle Todo block type
+     elif block_type == "to_do":
+            parsed_block["metadata"]["checked"] = block_content.get("checked")
+
+    
      # provide example parsed_block with content and URLs for testing
      # parsed_block_example = {
         #      "id": "example_id",
@@ -52,6 +75,9 @@ def parse_block(block: dict) -> dict:
         #      "has_children": False,
         #      "content": "This is an example paragraph with a link.",
         #      "urls": ["https://example.com"]
+        #      "metadata": {
+        #       "additional_info": "Example metadata"
+        #       }
         #  }
 
      return parsed_block

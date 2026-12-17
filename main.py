@@ -15,6 +15,9 @@ import os
 from dotenv import load_dotenv
 from notion_client import Client
 
+# internal module
+from parsers.notion_block_parse import parse_block
+
 
 def main():
     # Load environment variables from .env file
@@ -31,11 +34,32 @@ def main():
     # Initialize the Notion client
     notion = Client(auth=api_token)
 
+    # Child_page 
+    child_pages = [];
+
+
     # Retrieve data from the specified Notion page
     try:
-        page_data = notion.pages.retrieve(page_id=page_id)
-        print("Successfully retrieved data from Notion page:")
-        print(json.dumps(page_data, indent=4))
+        blocks = notion.blocks.children.list(block_id=page_id)
+        # print("Successfully retrieved data from Notion page:")
+        # print(json.dumps(blocks, indent=4))
+
+        # Test the parse_block function with the retrieved blocks
+        parsed_blocks = [parse_block(block) for block in blocks["results"]]
+        print(json.dumps(parsed_blocks, indent=4))
+
+        for block in blocks["results"]:
+            if block["type"] == "child_page":
+                child_pages.append({
+                    "id": block["id"],
+                    "title": block["child_page"]["title"]
+                })
+
+        # print(json.dumps(child_pages, indent=4))
+
+        child_page_cotent = notion.blocks.children.list(block_id=child_pages[0]["id"])
+        #print(json.dumps(child_page_cotent, indent=4))
+
     except Exception as e:
         print(f"An error occurred while retrieving data from Notion: {e}")
 

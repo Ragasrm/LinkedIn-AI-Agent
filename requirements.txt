@@ -1,0 +1,11 @@
+#
+#Purpose: This file lists the dependencies required for the project. 
+#         It is used by package managers like pip to install the necessary libraries and packages.
+
+# Installation: python -m pip install -r requirements.txt
+
+# official notion client library for reading and writing data to Notion
+notion-client
+
+# Load API keys and other environment variables from a .env file into the environment
+python-dotenv

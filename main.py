@@ -41,13 +41,16 @@ def main():
     # Retrieve data from the specified Notion page
     try:
         blocks = notion.blocks.children.list(block_id=page_id)
-        print("Successfully retrieved data from Notion page:")
-        print(json.dumps(blocks, indent=4))
+        # print("Successfully retrieved data from Notion page:")
+        # print(json.dumps(blocks, indent=4))
 
-        # Test the parse_block function with the retrieved blocks
-        #parsed_blocks = [parse_block(block) for block in blocks["results"]]
-        #print(json.dumps(parsed_blocks, indent=4))
+        # the parse_block function with the retrieved blocks
+        parsed_blocks = [parse_block(block) for block in blocks["results"]]
+        print(json.dumps(parsed_blocks, indent=4))
 
+
+
+        # Extract child pages from the retrieved blocks
         for block in blocks["results"]:
             if block["type"] == "child_page":
                 child_pages.append({

@@ -57,10 +57,7 @@ def main():
 
         #blocks = fetch_nested_blocks(notion, page_id)
         # print("Successfully retrieved data from Notion page:")
-        print(json.dumps(
-            blocks, 
-            indent=4)
-            )
+        
 
         # the parse_block function with the retrieved blocks
         # parsed_blocks = [parse_block(block) for block in blocks["results"]]

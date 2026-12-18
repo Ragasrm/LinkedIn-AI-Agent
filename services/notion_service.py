@@ -35,7 +35,7 @@ def fetch_all_blocks(notion_client, block_id) -> list[dict]:
         response = notion_client.blocks.children.list(**params)
 
         # Collect blocks from the current response
-        all_blocks.append(response["results"])
+        all_blocks.extend(response["results"])
 
         # stop when all blocks are retrived
         if not response["has_more"]:
@@ -54,14 +54,14 @@ def fetch_nested_blocks(notion_client, block_id) -> list[dict]:
         block_id (str): The ID of the block to fetch nested blocks for.
     """
     response = fetch_all_blocks(notion_client, block_id)
+    parsed_blocks = [];
+    print("-"*50)
     print(json.dumps(
                 response, 
                 indent=4)
                 )
-    pass
-    parsed_blocks = [];
 
-    for block in response[0]:
+    for block in response:
         
         parsed_block = parse_block(block)
 

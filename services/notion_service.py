@@ -55,11 +55,7 @@ def fetch_nested_blocks(notion_client, block_id) -> list[dict]:
     """
     response = fetch_all_blocks(notion_client, block_id)
     parsed_blocks = [];
-    print("-"*50)
-    print(json.dumps(
-                response, 
-                indent=4)
-                )
+    
 
     for block in response:
         

@@ -18,11 +18,10 @@ from dotenv import load_dotenv
 from notion_client import Client
 
 # service import 
-from services.notion_service import (fetch_nested_blocks, fetch_all_blocks)
+from services.notion_service import fetch_nested_blocks
 
-
-# internal module
-from parsers.notion_block_parse import parse_block
+# 
+from processors.topic_processor import (extract_topic, select_topic)
 
 import traceback
 
@@ -49,7 +48,24 @@ def main():
     # Retrieve data from the specified Notion page
     try:
 
+        # 
         blocks = fetch_nested_blocks(notion, page_id)
+
+        # Extract available topics
+        topics = extract_topic(blocks)
+
+        # select an indivial topics
+        selected_topics = select_topic(topics)
+
+
+        # stop execution if no topic is selected
+        if selected_topics is None:
+            print("No topic selected. Existing..!")
+            return
+
+        # verify the selected topics
+        print("\nSelected Topic:")
+        print(selected_topics)
 
 
 

@@ -64,3 +64,52 @@ def select_topic(topics:list[dict]) -> dict | None:
 
         except ValueError:
             print("Print enter the valid number.!")
+
+def extract_content(blocks:list[dict]) -> dict:
+    """
+    Purpose:
+        Extract meaningfull text and source URLs from normalized Notion blocks
+    
+    Responsiblities:
+        - Collect text content
+        - Collect embedded hyperlinks
+        - Process nested blocks recursively
+        - Remove duplicate URLS
+
+    Args:
+        blocks: List of normalized notion blocks
+    
+    returns:
+        Dictionary containing text and URLs
+    """
+
+    content_parts = []
+    urls = []
+
+    for block in blocks:
+
+        #Extract current block content
+        content = block.get("content", "")
+
+        if content.strip():
+            content_parts.append(content)
+
+        # Collect source URL
+        urls.extend(block.get("urls", []))
+
+        # process nested blocks recurively
+        children = block.get("children", [])
+
+        if children:
+            nested_content = extract_content(children)
+
+            if nested_content["content"]:
+                content_parts.append(
+                    nested_content["content"]
+                )
+            urls.extend(nested_content["urls"])
+
+    return {
+        "content": "\n".join(content_parts),
+        "urls": list(dict.fromkeys(urls))
+    }

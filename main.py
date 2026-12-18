@@ -21,7 +21,7 @@ from notion_client import Client
 from services.notion_service import fetch_nested_blocks
 
 # 
-from processors.topic_processor import (extract_topic, select_topic)
+from processors.topic_processor import (extract_topic, select_topic, extract_content)
 
 import traceback
 
@@ -63,9 +63,18 @@ def main():
             print("No topic selected. Existing..!")
             return
 
+
+        # Extract content form selected topics
+        # extracted_content =extract_content(
+        #     selected_topics["blocks"]
+        # )
         # verify the selected topics
-        print("\nSelected Topic:")
-        print(selected_topics)
+        print("\nExtracted Content:")
+        print(json.dumps(
+            selected_topics, 
+            indent=4, 
+            ensure_ascii=False
+        ))
 
 
 

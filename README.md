@@ -39,6 +39,27 @@ Block Parser
     |
     v
 Normalized Notion JSON
+    |
+    v
+Topic processor
+    |
+    v
+Manual topic selection
+    |
+    v
+AI-Ready JSON Payload
+    |
+    v
+AI-content-Generation (Pending)
+    |
+    v
+Image Generation (pending)
+    |
+    v
+Human Approval (pending)
+    |
+    v
+Linkedin Publishing (pending)
 
 ```
 

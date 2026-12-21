@@ -2,19 +2,25 @@
 
 ## Overview
 
-A lightweight AI-Powered application that convert content collected in Notion into LinkedIn posts
+A lightweight AI-Powered application designed to convert research content collected in Notion into Professional LinkedIn posts
 
-## Workflow
+The project follows an incremental, cost-effective development apprach using python and external APIs.
 
-Notion -> AI Generation -> Human Approval -> LinkedIN
+## Project Objectivre
+ - Retrieve research content from Notion.
+ - Identify and select indivitual topics
+ - Generate LinkedIn POST usinh AI
+ - Generate relevan images.
+ - Review and approve generated content
+ - Publish approved content on linkedIn
 
 ## Teachnology Stack
 
-- Python 3.12
-- Notion API 
-- VS code
-- Git
-- AI Provider (to be decided)
+| Technology            | Purpose                 |
+
+| Python 3.12           | Application Development |
+| Notion API.           | Content Retrieval       |
+| 
 
 ## Environment setup
 

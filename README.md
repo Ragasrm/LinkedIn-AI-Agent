@@ -27,26 +27,22 @@ The project follows an incremental, cost-effective development apprach using pyt
 | AI Provider | To be decided |
 
 
-## Project Structure:
-linkedin-ai-agent/
-├── .venv/
-├── .env
-├── .env.example
-├── .gitignore
-├── requirements.txt
-├── README.md
-├── main.py
-├── parsers/
-│   ├── __init__.py
-│   └── notion_block_parser.py
-├── services/
-│   ├── __init__.py
-│   └── notion_service.py
-└── processors/
-    ├── __init__.py
-    └── topic_processor.py
+## Application Architechture
+```text
+Notion API
+    |
+    v
+Notion Service
+    |
+    v
+Block Parser
+    |
+    v
+Normalized Notion JSON
 
-    
+```
+
+
 ## Environment setup
 
 ### 1. create a virtual environment

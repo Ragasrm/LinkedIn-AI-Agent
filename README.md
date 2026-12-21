@@ -83,6 +83,26 @@ Application entry point responsible for:
 | fetch_all_blocks | Retrive blocks using pagination |
 | fetch_nested_blocks | Recursively fetch and normalize the blocks |
 
+### parsers/notion_block_parser.py
+
+- Responsible for Parsing and normalizing raw notion block data.
+
+| Function | Responsibilities |
+|---|---|
+| parse_rich_text | Extract text and embbed URL from a Notion rich text block. |
+| parse_block | Normalize an individual block |
+
+### processors/topic_processor.py
+
+- Responsible for Parsing and normalizing raw notion block data.
+
+| Function | Responsibilities |
+|---|---|
+| parse_rich_text | Extract text and embbed URL from a Notion rich text block. |
+| parse_block | Normalize an individual block |
+| parse_rich_text | Extract text and embbed URL from a Notion rich text block. |
+| parse_block | Normalize an individual block |
+
 
 
 ## Environment setup

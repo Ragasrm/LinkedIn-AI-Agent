@@ -47,7 +47,7 @@ def fetch_all_blocks(notion_client, block_id) -> list[dict]:
 
 def fetch_nested_blocks(notion_client, block_id) -> list[dict]:
     """
-    Recursively fetch nested blocks for a given block ID.
+    Recursively fetch and normalize the blocks
 
     Args:
         notion_client (Client): The Notion API client.

@@ -63,6 +63,27 @@ Linkedin Publishing (pending)
 
 ```
 
+## Module Responsibilites
+
+### main.py
+Application entry point responsible for:
+
+- Load environment variables from the .env file.
+- Initialize the Notion API client with the provided API key and page ID.
+- Retrieve and process data from the Normalized Notion content.
+- Identify and select the indivial topics
+- Prepare the selected topic for AI content generation
+
+### services/notion_service.py
+
+- Manage communication with the Notion API.
+
+| Function | Responsibilities |
+|---|---|
+| fetch_all_blocks | Retrive blocks using pagination |
+| fetch_nested_blocks | Recursively fetch and normalize the blocks |
+
+
 
 ## Environment setup
 

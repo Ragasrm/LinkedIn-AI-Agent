@@ -66,6 +66,7 @@ def select_topic(topics:list[dict]) -> dict | None:
             print("Print enter the valid number.!")
 
 def extract_content(blocks:list[dict]) -> dict:
+
     """
     Purpose:
         Extract meaningfull text and source URLs from normalized Notion blocks
@@ -113,3 +114,74 @@ def extract_content(blocks:list[dict]) -> dict:
         "content": "\n".join(content_parts),
         "urls": list(dict.fromkeys(urls))
     }
+
+def prepare_ai_payload(topic:dict)-> dict:
+    """
+    Purpose:
+            Prepare the selected topic into AI generated content payload
+    
+    Args:
+            topic: selected notion topic as dictionary
+
+    Return:
+            Optimized AI ready topic payload
+
+    """
+
+    return {
+        "title": topic.get("title"),
+        "blocks": optimize_blocks(
+            topic.get("blocks",[])
+        )
+    };
+
+def optimize_blocks(blocks:list[dict]) -> list[dict]:
+    """
+    Purpose:
+            Optimize normalized Notion blocks for AI consumption
+
+    Responsibility:
+            - Remove unneccessary notion specific properties
+            - Preserver meaningfull content and metadata
+            - preserver URLS and nested blocks hierarchy.
+
+    Return:
+            List of optimized blocks
+    """
+
+    optimized_blocks = []
+
+    for block in blocks:
+
+        # initilized with block type
+        optimized_block = {
+            "type": block.get("type")
+        };
+
+        # Preserve meaning full content
+        content = block.get("content", "")
+
+        if content.strip():
+            optimized_block["content"] = content
+
+        #Preserver URLs when available
+        urls = block.get("urls", [])
+
+        if urls:
+            optimized_block["urls"] = urls
+
+        #preserve type-specific metadata
+        metadata = block.get("metadata", {})
+
+        if metadata:
+            optimized_block["metadata"] = metadata
+
+        # Recursive optimized nested blocks
+        children = block.get("children", [])
+
+        if children:
+            optimized_block["children"] = optimize_blocks(children)
+
+        optimized_blocks.append(optimized_block)
+
+    return optimized_blocks

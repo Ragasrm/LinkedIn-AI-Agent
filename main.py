@@ -21,7 +21,7 @@ from notion_client import Client
 from services.notion_service import fetch_nested_blocks
 
 # 
-from processors.topic_processor import (extract_topic, select_topic, extract_content)
+from processors.topic_processor import (extract_topic, select_topic, prepare_ai_payload)
 
 import traceback
 
@@ -41,9 +41,6 @@ def main():
     # Initialize the Notion client
     notion = Client(auth=api_token)
 
-    # Child_page 
-    child_pages = [];
-
 
     # Retrieve data from the specified Notion page
     try:
@@ -55,23 +52,21 @@ def main():
         topics = extract_topic(blocks)
 
         # select an indivial topics
-        selected_topics = select_topic(topics)
+        selected_topic = select_topic(topics)
 
 
         # stop execution if no topic is selected
-        if selected_topics is None:
+        if selected_topic is None:
             print("No topic selected. Existing..!")
             return
 
 
-        # Extract content form selected topics
-        # extracted_content =extract_content(
-        #     selected_topics["blocks"]
-        # )
+        # Prepare the selected topic for AI generation
+        ai_payload = prepare_ai_payload(selected_topic)
         # verify the selected topics
-        print("\nExtracted Content:")
+        print("\nExtracted AI Content:")
         print(json.dumps(
-            selected_topics, 
+            ai_payload, 
             indent=4, 
             ensure_ascii=False
         ))

@@ -278,5 +278,6 @@ Phase 2: Notion Content Extraction and Processing
 
 Phase 3: Pending, yet to start
 
-Current Milestone: AI - Ready Notion content payload
+Current Milestone: AI - Ready Notion content payload.
+
 Next Milestone: AI-powered LinkedIn content generation.

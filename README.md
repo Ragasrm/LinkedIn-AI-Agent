@@ -208,6 +208,8 @@ The application display an optimized JSON payload for the selected topic:
 }
 ```
 
+The opitimized payload preservers meaningfull content, embbeded hyperlinks, block types, technical metadata and nested content hierarchy.
+
 
 ## Security
 

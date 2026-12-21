@@ -28,7 +28,6 @@ The project follows an incremental, cost-effective development apprach using pyt
 
 
 ## Project Structure:
-
 linkedin-ai-agent/
 ├── .venv/
 ├── .env
@@ -47,6 +46,7 @@ linkedin-ai-agent/
     ├── __init__.py
     └── topic_processor.py
 
+    
 ## Environment setup
 
 ### 1. create a virtual environment

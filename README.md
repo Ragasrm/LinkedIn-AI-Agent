@@ -210,6 +210,18 @@ The application display an optimized JSON payload for the selected topic:
 
 The opitimized payload preservers meaningfull content, embbeded hyperlinks, block types, technical metadata and nested content hierarchy.
 
+## Exception Handling
+
+The application handle centralized exception handling at the application entry point.
+
+Supported failur handling includes:
+
+- Missing environment configuration
+- Notion API failure
+- API reuqtest timeouts
+- Invalid values
+- User interruption
+- Unexpected application exceptions.
 
 ## Security
 
@@ -219,16 +231,35 @@ The opitimized payload preservers meaningfull content, embbeded hyperlinks, bloc
 
 ## Developmemnt Roadmap
 
+### Phase 1 - Project Setup and Notion Integration
+
 - [X] Project initialization
-- [X] Virtual environment setup
+- [X] Python And Virtual environment setup
 - [X] Dependency management
 - [X] Notion API integration
 - [X] Retrive Notion JSON Response
-- [ ] Extract and structure notion content
-- [ ] AI content generation
-- [ ] Image Generation
-- [ ] Human Review and Approval
-- [ ] LinkedIn Publishing
+- [X] Project Documentation
+
+### Phase 2 - Notion Content Extraction and Processing
+
+- [X] Notion block structure analysis
+- [X] Common block parsing
+- [X] Rich text and hyperlink extraction
+- [X] Special block type handling
+- [X] Multiple block parsing
+- [X] Recursive block retrieval
+- [X] Child page retrieval
+- [X] Pagination
+- [X] Pagination and recursion integration
+- [X] Topic Extraction
+- [X] Manual topic selection
+- [X] Selected topic JSON verification
+- [X] AI payload optimization
+- [X] Centralized exception handling
+- [X] Architecture review
+- [X] Manual functional validation
+- [X] Documentation
+
 
 
 ## Development Cost

@@ -80,8 +80,8 @@ Application entry point responsible for:
 
 | Function | Responsibilities |
 |---|---|
-| fetch_all_blocks | Retrive blocks using pagination |
-| fetch_nested_blocks | Recursively fetch and normalize the blocks |
+| fetch_all_blocks() | Retrive blocks using pagination |
+| fetch_nested_blocks() | Recursively fetch and normalize the blocks |
 
 ### parsers/notion_block_parser.py
 
@@ -89,19 +89,31 @@ Application entry point responsible for:
 
 | Function | Responsibilities |
 |---|---|
-| parse_rich_text | Extract text and embbed URL from a Notion rich text block. |
-| parse_block | Normalize an individual block |
+| parse_rich_text() | Extract text and embbed URL from a Notion rich text block. |
+| parse_block() | Normalize an individual block |
 
 ### processors/topic_processor.py
 
-- Responsible for Parsing and normalizing raw notion block data.
+- Responsible for topic selection and AI payload preparation
 
 | Function | Responsibilities |
 |---|---|
-| parse_rich_text | Extract text and embbed URL from a Notion rich text block. |
-| parse_block | Normalize an individual block |
-| parse_rich_text | Extract text and embbed URL from a Notion rich text block. |
-| parse_block | Normalize an individual block |
+| extract_topic() | Identify direct child page as individual topic |
+| select_topic() | Display available topics and Validate manual selection |
+| extract_content() | Recurvively combine text content and extract unique URLS |
+| optimize_blocks | Optimize normalized blocks while preserving hierarchy, URLs and metadata |
+| prepare_ai_payload | Construct the final AI-ready JSON Payload |
+
+
+## Pre-requisites
+
+- Internet connection
+- Python 3.12
+- VS code
+- Notion account
+- Notion API integration 
+- Notion API token
+- Notion Parent Page ID
 
 
 
@@ -117,9 +129,15 @@ python3.12 -m venv .venv
 
 ### 2.Activate the venv
 
+macOS / Linux:
+
 ```bash
 source .venv/bin/activate
 ```
+
+Windows Powershell:
+
+```?```
 
 ### 3. install dependencies
 ```bash
@@ -127,20 +145,69 @@ python -m pip install -r requirements.txt
 ```
 
 ### 4. Configure env variable
+
+For new setup, copy the configuration template if the .env
+file does not already exist.
+
 ```bash
 cp .env.example .env               
 ```
 
 Configure the following variable in `.env`:
 
-- NOTION_API_KEY=
-- NOTION_PAGE_ID=
+- NOTION_API_KEY=your_api_key
+- NOTION_PAGE_ID=your_page_id
 
 
 ### 5.Run the application
+
 ```bash
 python main.py             
 ```
+Example terminal output:
+
+```text
+Retrieving Notion Content...
+
+Available Topic
+------------------------------------------------------
+1. Agentic AI
+2. Modal context protocol
+3. RAG Architecture
+0. Exit
+
+Select a topic: 1
+```
+
+The application display an optimized JSON payload for the selected topic:
+
+## Example AI-Ready Payload
+```json
+{
+    "title": "Agentic AI",
+    "blocks":[
+        {
+            "type":"heading_1", 
+            "content": "Introduction"
+        },
+        {
+            "type":"paragraph", 
+            "content": "AI agent can use tools"
+            "urls":[
+                "https://example.com/ai"
+            ]
+        },
+        {
+            "type":"code", 
+            "content": "print('Hellow AI')"
+            "metadata":{
+                language: "python"
+            }
+        }
+    ]
+}
+```
+
 
 ## Security
 

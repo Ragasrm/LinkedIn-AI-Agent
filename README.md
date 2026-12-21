@@ -260,12 +260,21 @@ Supported failur handling includes:
 - [X] Manual functional validation
 - [X] Documentation
 
+### Phase 3 - AI content Geneation
 
+WIP
 
 ## Development Cost
 
 Target MVP budget: ₹0.
 
+Target: Use free and open-source technologies whereever possible, subject to API usage limit
+
 ## Project Status
 
-Phase 1: Notion API integration completed
+Phase 1: Project Setup and Notion Integration
+Phase 2: Notion Content Extraction and Processing
+Phase 3: Pending, yet to start
+
+Current Milestone: AI - Ready Notion content payload
+Next Milestone: AI-powered LinkedIn content generation.

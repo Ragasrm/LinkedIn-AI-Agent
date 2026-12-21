@@ -273,7 +273,9 @@ Target: Use free and open-source technologies whereever possible, subject to API
 ## Project Status
 
 Phase 1: Project Setup and Notion Integration
+
 Phase 2: Notion Content Extraction and Processing
+
 Phase 3: Pending, yet to start
 
 Current Milestone: AI - Ready Notion content payload

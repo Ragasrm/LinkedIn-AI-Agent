@@ -16,11 +16,36 @@ The project follows an incremental, cost-effective development apprach using pyt
 
 ## Teachnology Stack
 
-| Technology            | Purpose                 |
+| Technology | Purpose |
+|---|---|
+| Python 3.12 | Application development |
+| Notion API | Content retrieval |
+| notion-client | Notion API communication |
+| python-dotenv | Environment configuration |
+| VS Code | Development environment |
+| Git | Version control |
+| AI Provider | To be decided |
 
-| Python 3.12           | Application Development |
-| Notion API.           | Content Retrieval       |
-| 
+
+## Project Structure:
+
+linkedin-ai-agent/
+├── .venv/
+├── .env
+├── .env.example
+├── .gitignore
+├── requirements.txt
+├── README.md
+├── main.py
+├── parsers/
+│   ├── __init__.py
+│   └── notion_block_parser.py
+├── services/
+│   ├── __init__.py
+│   └── notion_service.py
+└── processors/
+    ├── __init__.py
+    └── topic_processor.py
 
 ## Environment setup
 

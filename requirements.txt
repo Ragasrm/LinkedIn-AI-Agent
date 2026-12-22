@@ -12,4 +12,5 @@ python-dotenv
 
 
 # Official Google Gemini SDK for AI content generation
-google-genai
+#google-genai
+groq

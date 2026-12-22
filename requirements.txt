@@ -9,3 +9,7 @@ notion-client
 
 # Load API keys and other environment variables from a .env file into the environment
 python-dotenv
+
+
+# Official Google Gemini SDK for AI content generation
+google-genai

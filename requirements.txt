@@ -14,3 +14,10 @@ python-dotenv
 # Official Google Gemini SDK for AI content generation
 #google-genai
 groq
+
+# Retrive external web page content
+requests
+
+# Extract meaningfull article content and metadata
+trafilatura
+

@@ -1,0 +1,72 @@
+"""
+Purpose:
+    Independly test external research functionality
+"""
+
+import json
+
+from services.research_service import (external_source_urls,fetch_article)
+
+def main():
+
+    print("**********")
+
+    # sample JSON Blocks
+
+    blocks = [
+        {
+            "type":"paragraph",
+            "content":"Introduction of AI agents",
+            "urls":[
+                "https://exmaple.com/ai"
+            ]
+        },
+        {
+                    "type":"toogle",
+                    "content":"Research reference",
+                    "children":[
+                        {
+                                    "type":"paragraph",
+                                    "urls":[
+                                        "https://exmaple.com/ai"
+                                        "https://exmaple.com/reseach"
+                                    ]
+                                },
+
+                    ]
+                   
+                }
+        ]
+    source_urls = external_source_urls(blocks)
+
+    print("Extracted Source URL")
+
+    print(json.dumps(source_urls, indent=4))
+
+    print("Total Unique URLS", len(source_urls))
+
+def test_article_retrieval():
+    """
+    Verify article retrival and content extraction
+    """
+
+   # use a trusted public article for testing
+    url = "https://www.python.org/about"
+
+    article = fetch_article(url)
+
+    print(json.dumps(
+        article, 
+        indent=4,
+        ensure_ascii=False
+    ))
+
+    print(
+        "\nContent Characters",
+        len(article["content"])
+    )
+
+    pass
+if __name__ == "__main__":
+    main()
+    test_article_retrieval()

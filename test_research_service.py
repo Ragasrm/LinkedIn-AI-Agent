@@ -5,7 +5,7 @@ Purpose:
 
 import json
 
-from services.research_service import (external_source_urls,fetch_article)
+from services.research_service import (external_source_urls,fetch_article,search_recent_article)
 
 def main():
 
@@ -67,6 +67,35 @@ def test_article_retrieval():
     )
 
     pass
+
+
+def test_search_recent_article():
+    """
+    Verify the recent techincal article discovery
+    """
+
+    query = "Rust language"
+
+    print("\n search recent articles...", flush=True)
+
+    articles = search_recent_article(
+        query=query, 
+        days=1,
+        limit=5
+    )
+
+    print("\n Recent Articles...!")
+
+    print(json.dumps(
+        articles,
+        indent=4,
+        ensure_ascii=False
+    ))
+    
+    print("\n Total Articles...!", len(articles))
+
+
 if __name__ == "__main__":
-    main()
-    test_article_retrieval()
+    # main()
+    # test_article_retrieval()
+    test_search_recent_article()

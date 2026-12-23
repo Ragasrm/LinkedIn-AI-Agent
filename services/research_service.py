@@ -10,11 +10,15 @@ Responsibilities:
 This module is independ of AI content generation
 """
 
+import os
+import json
 import requests
 from trafilatura import extract
 from trafilatura.metadata import extract_metadata
 
 from urllib.parse import urlparse,urljoin
+
+from datetime import datetime, timedelta, timezone
 
 def external_source_urls(blokcs: list[dict])-> list[str]:
 
@@ -114,3 +118,93 @@ def fetch_article(url:str)-> dict:
         "published_date": metadata.date if metadata else None,
         "content": content
     }
+
+def search_recent_article(
+        query:str,
+        days:int=7,
+        limit:int =2
+)-> list[dict]:
+    """
+    Purpose:
+        Discover recent technical articles related to a selected topic using Hacker News
+
+    Args:
+        query: topic or search key words
+        days: number of previouse days
+        limit: Maximun number of results
+
+    Return:
+        List of articles reference and metadata
+    """
+
+    if not query.strip():
+        raise ValueError("Search query is required")
+
+    if days <=0 or limit <=0:
+        raise ValueError("Days and limit must be positive..!")
+
+    # calculating starting data for research
+
+    start_date = datetime.now(timezone.utc) - timedelta(
+        days=days
+    )
+
+    # convert date into unix timestamp
+    timestamp = int(start_date.timestamp())
+
+    # prepare search paremeters
+    params = {
+        "query": query,
+        "tags": "story",
+        # "numericFilters": f"created_at_>={timestamp}",
+        "hitsPerPage":limit
+    }
+
+
+    # Retrive search results
+    response = requests.get(
+        "https://hn.algolia.com/api/v1/search_by_date",
+        params=params,
+        timeout=20
+    )
+
+    response.raise_for_status()
+
+    data = response.json()
+
+    print(json.dumps(
+        data,
+        indent=4
+    ))
+
+    articles = []
+    seen_urls = set()
+
+    # Normalize search result
+
+    for hit in data.get("hits",[]):
+        url = hit.get("url")
+
+        # skip missing and duplicate URLs
+        if not url or url in seen_urls:
+            continue
+
+        seen_urls.add(url)
+
+        article = {
+            "title": hit.get("title"),
+            "urls": url,
+            "discovered_date": hit.get("created_at"),
+            "source": "Hacker News"
+        }
+
+        articles.append(article)
+
+    return articles
+
+  
+
+
+
+    
+    pass

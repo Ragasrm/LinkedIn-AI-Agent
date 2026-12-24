@@ -15,9 +15,4 @@ python-dotenv
 #google-genai
 groq
 
-# Retrive external web page content
-requests
-
-# Extract meaningfull article content and metadata
-trafilatura
 

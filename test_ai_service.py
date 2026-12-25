@@ -1,5 +1,6 @@
 
 import os
+import json
 import traceback
 
 from dotenv import load_dotenv
@@ -89,7 +90,7 @@ def test_linkedIn_generation():
 
 
     print("\n GENERATED CONTENT")
-    print(response)
+    print(json.dumps(response,indent=4, ensure_ascii=False))
     print("\n Response type:",type(response).__name__)
 
 
@@ -113,5 +114,5 @@ if __name__ == "__main__":
         raise SystemExit(1)
 
     except Exception:
-        traceback.print_exit()
+        traceback.print_exc()
         raise SystemExit(1)

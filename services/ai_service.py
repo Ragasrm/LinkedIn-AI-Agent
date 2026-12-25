@@ -1,10 +1,13 @@
 """Manage client setup and text generation for the Gemini API."""
 
+import json
 import traceback
 
 from groq import Groq, APIStatusError
 
 from prompts.linkedin_propmt import build_linkedIn_prompt
+
+from schemas.Linkedin_schema import LINKEDIN_POST_SCHEMA
 
 
 def create_client(api_key: str):
@@ -26,13 +29,14 @@ def create_client(api_key: str):
     )
 
 
-def generate_text(client: Groq, model: str, prompt: str) -> str:
+def generate_text(client: Groq, model: str, prompt: str, response_format:dict | None = None) -> str:
     """Send a prompt to a Gemini model and return its generated text.
 
     Args:
         client: Configured Gemini API client.
         model: Gemini model identifier.
         prompt: Text to send to the model.
+        response_format: Optional response format configuration
 
     Returns:
         The text from the model response.
@@ -40,26 +44,33 @@ def generate_text(client: Groq, model: str, prompt: str) -> str:
     Raises:
         ValueError: If the model, prompt, or response text is missing or blank.
     """
-    if not model or not model.strip():
-        raise ValueError("A Gemini model is required.")
-    if not prompt or not prompt.strip():
-        raise ValueError("A prompt is required.")
 
-    print("\n [DEBUG] Model:", model, flush=True)
-    print("[DEBUG] Promt:", prompt, flush=True)
-    print("[DEBUG] sending request to GEMINI", flush=True)
+    if not model or not prompt.strip():
+        raise ValueError("Model and Prompt are required.")
+
+    # Prepare API request paremeter
+    request_params = {
+        "model": model,
+        "messages": [
+             {
+                "role":"user",
+                "content": prompt
+            }
+        ]
+    }
+
+
+    # include structured output configuration when required
+
+    if response_format is not None:
+        request_params["response_format"] = response_format
+        
+
 
     try:
-        # response = client.models.generate_content(model=model, contents=prompt)
-        # text = getattr(response, "text", None)
+       # sending request to Groq
         response = client.chat.completions.create(
-            model=model,
-            messages=[
-                {
-                    "role":"user",
-                    "content": prompt
-                }
-            ]
+            **request_params
         )
 
     except APIStatusError as error:
@@ -82,14 +93,22 @@ def generate_text(client: Groq, model: str, prompt: str) -> str:
         traceback.print_exc()
 
         raise
-
-
-    
-
+    # validate response choices
     if not response.choices:
         raise ValueError("The response contains no text.")
 
-    generated_text = response.choices[0].message.content
+    print("-"*50)
+    print(json.dumps(response.to_json(indent=4)))
+    choice = response.choices[0]
+
+
+    if choice.finish_reason != "stop":
+        raise ValueError(f"Incomplete AI response {choice.finish_reason}")
+
+
+
+    # extract content
+    generated_text = choice.message.content
 
     if not generated_text:
         return ValueError("No content")
@@ -122,11 +141,24 @@ def generate_linkedIn_post(
     # Build LinkedIn-specific prompt
     prompt = build_linkedIn_prompt(ai_payload)
 
+
+    # Configure strict Json output
+    response_format = {
+        "type": "json_schema",
+        "json_schema":{
+            "name": "Linkedin_post",
+            "strict": True,
+            "schema": LINKEDIN_POST_SCHEMA
+        }
+
+    }
+
     # Generate linkedIn content using existing AI service
     generated_response = generate_text(
         client, 
         model, 
-        prompt
+        prompt,
+        response_format
     )
 
     return generated_response

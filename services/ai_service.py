@@ -1,13 +1,13 @@
 """Manage client setup and text generation for the Gemini API."""
 
-from google import genai
 import traceback
-from google.genai import errors
 
 from groq import Groq
 
+from prompts.linkedin_propmt import build_linkedIn_prompt
 
-def create_client(api_key: str) -> genai.Client:
+
+def create_client(api_key: str):
     """Create a client for the Gemini API.
 
     Args:
@@ -95,3 +95,38 @@ def generate_text(client: Groq, model: str, prompt: str) -> str:
         return ValueError("No content")
 
     return generated_text
+
+def generate_linkedIn_post(
+        client: Groq,
+        model: str,
+        ai_payload: dict
+) -> str:
+    """
+    Purposse: 
+        Generate linkedIn content from optimized Notion research data.
+    
+    Responsibilites:
+        - Build LinkedIn-specific instruction
+        - Send the promot to AI model
+        - Return the generated response
+
+    Args:
+        Clinet: Initialized Groq  API client
+        model: AI model identier
+        ai_payload: Optimized Notion topic dictionary
+    
+    Returns:
+        Raw Ai-generated response as a string
+    """
+
+    # Build LinkedIn-specific prompt
+    prompt = build_linkedIn_prompt(ai_payload)
+
+    # Generate linkedIn content using existing AI service
+    generated_response = generate_text(
+        client, 
+        model, 
+        prompt
+    )
+
+    return generated_response

@@ -12,7 +12,6 @@ This module does not make external API calls
 
 import json
 
-
 def build_linkedIn_prompt(ai_payload: dict) -> str:
     """
     Build a linkedin content generation prompt using the selected Notion topics

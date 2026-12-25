@@ -14,7 +14,7 @@ def create_client(api_key: str):
     """Create a client for the Gemini API.
 
     Args:
-        api_key: Gemini API key used to authenticate requests.
+        api_key: Groq API key used to authenticate requests.
 
     Returns:
         A Gemini client configured with the supplied API key.
@@ -115,11 +115,82 @@ def generate_text(client: Groq, model: str, prompt: str, response_format:dict | 
 
     return generated_text
 
+def parse_linkedin_response(response: str) -> dict:
+    """
+    Purpose:
+        Parse and Validate AI-generated LinkedIn content
+    
+    Responsibilities:
+        - Convert JSON text into python dict
+        - Verify required response property
+        - Validate essential content requirement 
+
+    Args:
+        response : Raw JSON-formatted AI response
+
+    Returns:
+        Validated LinkedIn content dictionary
+    """
+
+    # Convert JSON text into python dict
+    try:
+        parsed_response = json.loads(response)
+
+    except  json.JSONDecodeError as error:
+        raise ValueError(
+            "AI returned invalid JSON"
+        ) from error
+
+    # Validate response type
+
+    if not isinstance(parsed_response, dict):
+        raise ValueError("Expected a JSON Object")
+
+    # Verify required propertie using exiting schema
+
+    required_field = LINKEDIN_POST_SCHEMA["required"]
+
+    for field in required_field:
+        if field not in parsed_response:
+            raise ValueError(
+                f"Missing required field: {field}"
+            )
+    # Validate post content
+    post_content = parsed_response["post_content"]
+
+    if not isinstance(post_content, str) or not  post_content.strip():
+        raise ValueError("LinkedIn post content is empty or invalid")
+
+    # Validate post length
+    if len(post_content) > 2500:
+        raise ValueError("Post content exceeds 2500 characters")
+
+    # Validate hastags
+    hashtags = parsed_response["hashtags"]
+
+    if not isinstance(hashtags, list):
+        raise ValueError("Hash tag must be a list")
+
+    if not 3 <= len(hashtags) <= 5:
+        raise ValueError("Expected 3 to 5 hashtags")
+
+    if not all(
+        isinstance(tag, str)
+        and tag.startswith("#")
+        and len(tag) > 1
+        for tag in hashtags
+    ):
+        raise ValueError("invalid tag hashtag format")
+
+    return parsed_response
+        
+    
+
 def generate_linkedIn_post(
         client: Groq,
         model: str,
         ai_payload: dict
-) -> str:
+) -> dict:
     """
     Purposse: 
         Generate linkedIn content from optimized Notion research data.
@@ -161,4 +232,4 @@ def generate_linkedIn_post(
         response_format
     )
 
-    return generated_response
+    return parse_linkedin_response(generated_response)

@@ -2,7 +2,7 @@
 
 import traceback
 
-from groq import Groq
+from groq import Groq, APIStatusError
 
 from prompts.linkedin_propmt import build_linkedIn_prompt
 
@@ -62,7 +62,7 @@ def generate_text(client: Groq, model: str, prompt: str) -> str:
             ]
         )
 
-    except errors.APIError as error:
+    except APIStatusError as error:
         print("[DEBUG] API Request Failed", flush=True)
         print("Error Type:", type(error).__name__)
         print("status Code:", error.code)

@@ -203,6 +203,15 @@ Configure the following variable in `.env`:
 - NOTION_API_KEY=your_api_key
 - NOTION_PAGE_ID=your_page_id
 
+```dotenv
+AI_PROVIDER=groq
+API_KEY=api_key
+MODEL=openai/gpt-oss-120b
+```
+
+create an API key using Groq console
+https://console.groq.com/keys
+
 
 ### 5.Run the application
 
@@ -307,7 +316,37 @@ Supported failur handling includes:
 
 ### Phase 3 - AI content Geneation
 
-WIP
+- [X] AI provider and model selection
+- [X] AI Environment configuration
+- [X] GROQ SDK installation
+- [X] AI service implementation and connectivity testing
+- [X] AI input and output strcuture definition
+- [X] LinkedIN prompt template deinition
+- [X] LinkedIn content generation from LLM
+- [X] JSON schema definition
+- [X] Structured Output enforcement
+- [X] Response parsing and validation
+- [X] Integration with main.py
+- [X] Functional testing and clean up
+- [X] Update README file for Documentation
+
+### AI Response Structure
+
+```json
+{
+        "title": "Generated POST Tile",
+        "technical_analysis": {
+                "summary": "Techiical overview",
+                "key_insights": [],
+                "practical_use_cases": [],
+                "limitations": [],
+        },
+        "post_content": "Generated LinkedIn post",
+        "hashtags":[],
+        "source_urls": [],
+        "research_limitations": [],
+    }
+```
 
 ## Development Cost
 

@@ -11,7 +11,7 @@ from schemas.Linkedin_schema import LINKEDIN_POST_SCHEMA
 
 
 def create_client(api_key: str):
-    """Create a client for the Gemini API.
+    """Create a client for the Groq API.
 
     Args:
         api_key: Groq API key used to authenticate requests.
@@ -30,7 +30,7 @@ def create_client(api_key: str):
 
 
 def generate_text(client: Groq, model: str, prompt: str, response_format:dict | None = None) -> str:
-    """Send a prompt to a Gemini model and return its generated text.
+    """Send a prompt to a GPT model and return its generated text.
 
     Args:
         client: Configured Gemini API client.
@@ -184,7 +184,6 @@ def parse_linkedin_response(response: str) -> dict:
 
     return parsed_response
         
-    
 
 def generate_linkedIn_post(
         client: Groq,

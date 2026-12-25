@@ -24,7 +24,10 @@ The project follows an incremental, cost-effective development apprach using pyt
 | python-dotenv | Environment configuration |
 | VS Code | Development environment |
 | Git | Version control |
-| AI Provider | To be decided |
+| Groq API | AI-powered content generation |
+| GPT-0SS 120B | Model - Teachnical analysis and LinkedIn post generation |
+| groq | Official Python Groq SDK |
+| JSON Schema | Structured AI response enforcement |
 
 
 ## Application Architechture
@@ -50,7 +53,19 @@ Manual topic selection
 AI-Ready JSON Payload
     |
     v
-AI-content-Generation (Pending)
+LinkedIn Prompt builder
+    |
+    v 
+Groq AI service (GPT-0SS 120B)
+    |
+    v 
+Structured JSON Response
+    |
+    v  
+Response Parsing & validation
+    |
+    v
+LinkedIn POST Generation
     |
     v
 Image Generation (pending)
@@ -65,6 +80,7 @@ Linkedin Publishing (pending)
 
 ## Module Responsibilites
 
+
 ### main.py
 Application entry point responsible for:
 
@@ -73,15 +89,6 @@ Application entry point responsible for:
 - Retrieve and process data from the Normalized Notion content.
 - Identify and select the indivial topics
 - Prepare the selected topic for AI content generation
-
-### services/notion_service.py
-
-- Manage communication with the Notion API.
-
-| Function | Responsibilities |
-|---|---|
-| fetch_all_blocks() | Retrive blocks using pagination |
-| fetch_nested_blocks() | Recursively fetch and normalize the blocks |
 
 ### parsers/notion_block_parser.py
 
@@ -103,6 +110,44 @@ Application entry point responsible for:
 | extract_content() | Recurvively combine text content and extract unique URLS |
 | optimize_blocks | Optimize normalized blocks while preserving hierarchy, URLs and metadata |
 | prepare_ai_payload | Construct the final AI-ready JSON Payload |
+
+### prompts/linkedin_promp.py
+Responsible for defining expected structure of AI-generated LinkedIn Content
+
+| Function | Responsibilities |
+|---|---|
+| LINKEDIN_POST_SCHEMA | Define expected JSON structure for AI-generated linkedin content |
+
+
+### schemas/Linkedin_promp.py
+Responsible for constructing reusable LinkedIn content
+generation instructions.
+
+| Function | Responsibilities |
+|---|---|
+| build_linkedIn_prompt() | Build a linkedin content generation prompt using the selected Notion topics |
+
+
+### services/notion_service.py
+
+- Manage communication with the Notion API.
+
+| Function | Responsibilities |
+|---|---|
+| fetch_all_blocks() | Retrive blocks using pagination |
+| fetch_nested_blocks() | Recursively fetch and normalize the blocks |
+
+### services/ai_service.py
+- Responsible for communication with the Groq AI API, 
+- LinkedIN content generation and Response validation
+
+| Function | Responsibilities |
+|---|---|
+| create_client() | Create a client for the Groq API Clinet |
+| generate_text() | Send a prompt to a GPT model and return its generated text |
+| generate_linkedIn_post() | Generate linkedIn content from optimized Notion research data. |
+| parse_linkedin_response() | Parse and Validate AI-generated LinkedIn content |
+
 
 
 ## Pre-requisites

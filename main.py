@@ -8,8 +8,10 @@ Responsibilities:
         - Retrieve and process data from the Normalized Notion content.
         - Identify and select the indivial topics
         - Prepare the selected topic for AI content generation
-
-
+        - Initialize Groq client
+        - Generate linkedin Content
+        - Display readable linkedin post
+        - Manage centralized application-level exception handling
 
 This module orchestrates the application workflow. 
 Business logic is maintained in seperate modules

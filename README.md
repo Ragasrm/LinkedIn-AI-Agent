@@ -348,6 +348,21 @@ Supported failur handling includes:
     }
 ```
 
+### Phase 4 - Image Generation
+
+- [ ] Evaluate and select Image generation provider
+- [ ] Configure image generation proivide env variable
+- [ ] Install required dependency 
+- [ ] Implementa and test basic image generation service
+- [ ] Define vistual story input and output strcuture
+- [ ] Generate re usable vistual story
+- [ ] Generate IMage form vistual story
+- [ ] Image validation and local storage
+- [ ] Integrate image generation with main.py
+- [ ] Functional testing and cleanup
+- [ ] Update README documentation
+
+
 ## Development Cost
 
 Target MVP budget: ₹0.
@@ -360,8 +375,10 @@ Phase 1: Project Setup and Notion Integration
 
 Phase 2: Notion Content Extraction and Processing
 
-Phase 3: Pending, yet to start
+Phase 3: AI content Geneation
 
-Current Milestone: AI - Ready Notion content payload.
+Phase 4: Image Generation -> Yet to start
 
-Next Milestone: AI-powered LinkedIn content generation.
+Current Milestone: AI content Geneation -  Done.
+
+Next Milestone: Image Generation.

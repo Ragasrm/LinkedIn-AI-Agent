@@ -28,6 +28,9 @@ The project follows an incremental, cost-effective development apprach using pyt
 | GPT-0SS 120B | Model - Teachnical analysis and LinkedIn post generation |
 | groq | Official Python Groq SDK |
 | JSON Schema | Structured AI response enforcement |
+| Cloudflare Workers AI | AI-powered image generation |
+| Leonardo Lucid Origin | Model - Image generation (`@cf/leonardo/lucid-origin`) |
+| requests | HTTP communication with Cloudflare Workers AI |
 
 
 ## Application Architechture
@@ -68,7 +71,7 @@ Response Parsing & validation
 LinkedIn POST Generation
     |
     v
-Image Generation (pending)
+Image Generation - Cloudflare Workers AI (in progress)
     |
     v
 Human Approval (pending)
@@ -148,6 +151,14 @@ generation instructions.
 | generate_linkedIn_post() | Generate linkedIn content from optimized Notion research data. |
 | parse_linkedin_response() | Parse and Validate AI-generated LinkedIn content |
 
+### services/image_service.py
+- Responsible for image generation using Cloudflare Workers AI.
+- Independent of Notion retrieval, LinkedIn content generation and publishing.
+
+| Function | Responsibilities |
+|---|---|
+| generate_image() | Validate configuration, send the image generation request, decode the Base64 response and return image bytes |
+
 
 
 ## Pre-requisites
@@ -211,6 +222,26 @@ MODEL=openai/gpt-oss-120b
 
 create an API key using Groq console
 https://console.groq.com/keys
+
+Image generation configuration:
+
+```dotenv
+IMAGE_PROVIDER=cloudflare
+CLOUDFLARE_ACCOUNT_ID=your_account_id
+CLOUDFLARE_API_TOKEN=your_api_token
+IMAGE_MODEL=@cf/leonardo/lucid-origin
+```
+
+create an API token with Workers AI permission using Cloudflare dashboard
+https://dash.cloudflare.com/profile/api-tokens
+
+Test image generation independently:
+
+```bash
+python test_image_service.py
+```
+
+The generated image is saved to `output/image/`.
 
 
 ### 5.Run the application
@@ -348,6 +379,21 @@ Supported failur handling includes:
     }
 ```
 
+### Phase 4 - Image Generation
+
+- [X] Evaluate and select Image generation provider
+- [X] Configure image generation provider env variable
+- [X] Install required dependency 
+- [X] Implement and test basic image generation service
+- [ ] Define vistual story input and output strcuture
+- [ ] Generate re usable vistual story
+- [ ] Generate IMage form vistual story
+- [ ] Image validation and local storage
+- [ ] Integrate image generation with main.py
+- [ ] Functional testing and cleanup
+- [ ] Update README documentation
+
+
 ## Development Cost
 
 Target MVP budget: ₹0.
@@ -360,8 +406,10 @@ Phase 1: Project Setup and Notion Integration
 
 Phase 2: Notion Content Extraction and Processing
 
-Phase 3: Pending, yet to start
+Phase 3: AI content Geneation
 
-Current Milestone: AI - Ready Notion content payload.
+Phase 4: Image Generation -> In progress
 
-Next Milestone: AI-powered LinkedIn content generation.
+Current Milestone: Image Generation - Basic Cloudflare Workers AI image generation service implemented and tested.
+
+Next Milestone: Define visual story input and output structure.

@@ -29,20 +29,15 @@ def main():
     # step 2: prepare sample image prompt
 
     promt = """
-    create a professional square cartoon illustration showing two software engineer discussing Agentic AI.
+    Create a professional educational comic-style infographic explaning how an AI agent works.
 
-    Person A is a curious developer asking a question. 
+    TITLE:
+    How does an AI agent works?
 
-    person B is an experienced engineer explaining how AI agents plan tesk and use external tools.
+    HUMAN CONVERSATION:
+    show two software engineer discussing the concept.
 
-    Include a white board with sample techinical workflow.
-
-    use modern office environment, expressive characters,
-    clean composition and professional colors.
-
-    Include speach bubbles.
-
-    Make the illutration suitable for an eduction linkedIN technology post.
+    
 
     """
 
